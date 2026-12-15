@@ -1,0 +1,16 @@
+# ==========================================
+# DocuRAG AI - Project Dependencies
+# Python 3.12
+# ==========================================
+
+# Backend
+fastapi==0.168.1
+uvicorn[standard]==0.57.0
+
+# Configuration
+pydantic-settings==2.16.4
+python-dotenv==1.2.4
+
+# Testing
+pytest==9.2.0
+httpx==0.29.0
