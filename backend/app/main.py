@@ -16,6 +16,7 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    """Handle application startup and shutdown."""
 
     configure_logging()
 
@@ -41,6 +42,7 @@ app = FastAPI(
 )
 
 
+# Allow requests from the configured frontend origins.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,

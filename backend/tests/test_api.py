@@ -1,4 +1,4 @@
-﻿import pytest
+import pytest
 
 from fastapi.testclient import TestClient
 
@@ -8,6 +8,7 @@ from app.core.config import get_settings
 
 @pytest.fixture
 def client():
+    """Create a test client with the application lifecycle enabled."""
     with TestClient(app) as test_client:
         yield test_client
 
@@ -66,6 +67,7 @@ def test_cors_allowed_origin(client):
 
     origin = "http://localhost:5173"
 
+    # Simulate a browser CORS preflight request.
     response = client.options(
         "/health",
         headers={

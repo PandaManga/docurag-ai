@@ -1,4 +1,4 @@
-﻿import json
+import json
 import logging
 import sys
 
@@ -8,8 +8,10 @@ from app.core.config import get_settings
 
 
 class JSONFormatter(logging.Formatter):
+    """Convert application log records into JSON."""
 
     def format(self, record: logging.LogRecord) -> str:
+        """Include the event timestamp, severity and message."""
 
         log_data = {
             "timestamp": datetime.fromtimestamp(
@@ -30,6 +32,7 @@ class JSONFormatter(logging.Formatter):
 
 
 def configure_logging() -> None:
+    """Configure logging based on the application settings."""
 
     settings = get_settings()
 
@@ -47,6 +50,8 @@ def configure_logging() -> None:
     logger = logging.getLogger("app")
 
     logger.setLevel(settings.log_level)
+    # Avoid duplicate handlers when logging is reconfigured.
     logger.handlers.clear()
     logger.addHandler(handler)
+    # Prevent records from being logged again by parent loggers.
     logger.propagate = False
