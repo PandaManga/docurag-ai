@@ -61,6 +61,35 @@ python -m pytest tests/ -v
 
 Current test suite: 7 passing tests.
 
+## Document Ingestion
+
+The current knowledge base uses FastAPI 0.168.1 documentation.
+
+From the project root, download the source documentation:
+
+```bash
+git clone --depth 1 --branch 0.168.1 --filter=blob:none --sparse https://github.com/fastapi/fastapi.git data/raw/fastapi
+git -C data/raw/fastapi sparse-checkout set docs/en/docs docs_src fastapi/openapi
+```
+
+Run the ingestion pipeline:
+
+```bash
+cd backend
+python -m app.ingestion
+```
+
+The pipeline resolves external code references, removes terminal formatting and stores the processed documents in JSONL format.
+
+Output: `data/processed/fastapi-0.168.1.jsonl`
+
+Initial ingestion results:
+
+- 159 source documents.
+- 158 processed documents.
+- 1 test document excluded.
+- 0 unresolved references.
+
 ## Roadmap
 
 - [x] Backend setup
